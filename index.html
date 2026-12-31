@@ -4,708 +4,744 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our 2026 | A Year of Memories</title>
+<title>Our 2026 Memories</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Georgia, serif;
-  background: #0c1020;
-  color: #f5f0e8;
-  min-height: 100vh;
+    font-family: Georgia, serif;
+    background: #10101c;
+    color: #f5f0e8;
+    min-height: 100vh;
 }
 
 button {
-  cursor: pointer;
-  font-family: inherit;
+    cursor: pointer;
+    font-family: inherit;
 }
 
-#loginPage {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background:
-    radial-gradient(circle at 20% 20%, #343052, transparent 40%),
-    radial-gradient(circle at 80% 80%, #49314c, transparent 40%),
-    #0c1020;
+.hidden {
+    display: none !important;
+}
+
+/* SIGN IN */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top, #39305a, transparent 55%),
+        #10101c;
 }
 
 .login-card {
-  width: 100%;
-  max-width: 440px;
-  padding: 42px 30px;
-  text-align: center;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 22px;
-  box-shadow: 0 20px 70px #0006;
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    padding: 45px 30px;
+    border: 1px solid #756044;
+    border-radius: 20px;
+    background: rgba(25, 23, 39, 0.95);
+    box-shadow: 0 15px 50px #0008;
 }
 
 .login-card .symbol {
-  font-size: 42px;
-  margin-bottom: 20px;
+    font-size: 48px;
+    margin-bottom: 20px;
 }
 
 .login-card h1 {
-  font-size: 30px;
-  color: #e9c98b;
-  margin-bottom: 14px;
+    font-size: 30px;
+    color: #e9c987;
+    margin-bottom: 15px;
 }
 
 .login-card p {
-  color: #c4c0ce;
-  line-height: 1.7;
-  margin-bottom: 25px;
-  font-size: 14px;
+    color: #c6bdca;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
 
-.notice {
-  font-family: Arial, sans-serif;
-  text-align: left;
-  font-size: 12px;
-  color: #c9c6d1;
-  background: #ffffff0b;
-  padding: 13px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  line-height: 1.6;
+.signin-btn {
+    width: 100%;
+    padding: 14px;
+    background: #f5eee3;
+    color: #222;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
-.consent {
-  display: flex;
-  align-items: flex-start;
-  text-align: left;
-  gap: 10px;
-  font: 13px Arial, sans-serif;
-  line-height: 1.5;
-  margin-bottom: 20px;
-  color: #ddd;
-}
-
-.consent input {
-  margin-top: 3px;
-  accent-color: #d8b477;
-}
-
-.google-btn {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #fff;
-  color: #222;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.google-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+.signin-btn:hover {
+    background: #e9c987;
 }
 
 #loginStatus {
-  font: 13px Arial, sans-serif;
-  color: #e9c98b;
-  margin-top: 15px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #e9c987;
+    overflow-wrap: anywhere;
 }
 
-#website {
-  display: none;
-}
+/* WEBSITE */
 
 header {
-  padding: 25px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #ffffff17;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff18;
+    gap: 15px;
 }
 
 .logo {
-  color: #e9c98b;
-  font-size: 19px;
-  letter-spacing: 1px;
+    color: #e9c987;
+    font-size: 19px;
 }
 
-.header-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .small-btn {
-  padding: 9px 13px;
-  background: transparent;
-  border: 1px solid #ffffff44;
-  color: #fff;
-  border-radius: 7px;
-  font-size: 12px;
+    padding: 9px 14px;
+    background: transparent;
+    color: #eee;
+    border: 1px solid #8b7654;
+    border-radius: 7px;
+}
+
+.small-btn:hover {
+    background: #3b3048;
 }
 
 .hero {
-  text-align: center;
-  padding: 110px 20px 100px;
-  background:
-    radial-gradient(ellipse at center, #3d3450 0%, #17172c 45%, #0c1020 80%);
+    text-align: center;
+    padding: 110px 20px 90px;
+    background:
+        radial-gradient(circle at center, #3d3158, transparent 65%);
 }
 
-.hero .year {
-  color: #d8b477;
-  font-size: 15px;
-  letter-spacing: 5px;
-  margin-bottom: 25px;
+.hero .eyebrow {
+    color: #d8b875;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 76px);
-  line-height: 1.2;
-  margin-bottom: 25px;
-  font-weight: normal;
+    font-size: clamp(38px, 7vw, 75px);
+    color: #f0d49c;
+    line-height: 1.15;
+    margin-bottom: 22px;
 }
 
 .hero p {
-  color: #c5c0d0;
-  font-size: 16px;
-  line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+    color: #d0c8d8;
+    line-height: 1.8;
+    font-size: 17px;
 }
 
 .section {
-  padding: 75px 7%;
+    padding: 65px 7%;
 }
 
 .section-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.section-heading span {
-  color: #d8b477;
-  letter-spacing: 4px;
-  font-size: 12px;
+    text-align: center;
+    margin-bottom: 45px;
 }
 
 .section-heading h2 {
-  font-size: 35px;
-  margin-top: 15px;
-  font-weight: normal;
+    font-size: 36px;
+    color: #e9c987;
+    margin-bottom: 12px;
 }
 
 .section-heading p {
-  color: #aaa6b7;
-  margin-top: 12px;
-  font-size: 14px;
+    color: #aaa2b3;
+    line-height: 1.7;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 25px;
-  max-width: 1200px;
-  margin: auto;
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
 }
 
-.memory {
-  background: #191b30;
-  border: 1px solid #ffffff13;
-  border-radius: 14px;
-  overflow: hidden;
-  transition: transform .3s;
+.memory-card {
+    background: #201e2c;
+    border: 1px solid #ffffff12;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
 }
 
-.memory:hover {
-  transform: translateY(-6px);
+.memory-card:hover {
+    transform: translateY(-6px);
+    border-color: #b99b63;
 }
 
-.memory img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  display: block;
-  background: linear-gradient(135deg, #38314d, #24253d);
+.memory-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    background: #343044;
 }
 
 .memory-content {
-  padding: 20px;
+    padding: 22px;
 }
 
 .memory-content h3 {
-  color: #e9c98b;
-  font-size: 19px;
-  margin-bottom: 10px;
-  font-weight: normal;
+    color: #e9c987;
+    font-size: 20px;
+    margin-bottom: 12px;
 }
 
 .memory-content p {
-  color: #b9b5c4;
-  font: 13px/1.7 Arial, sans-serif;
-}
-
-#adminPanel {
-  display: none;
-  max-width: 1100px;
-  margin: 40px auto;
-  padding: 25px;
-  background: #191b30;
-  border-radius: 15px;
-  overflow-x: auto;
-}
-
-#adminPanel h2 {
-  color: #e9c98b;
-  margin-bottom: 15px;
-}
-
-#visitorTable {
-  width: 100%;
-  border-collapse: collapse;
-  font: 13px Arial, sans-serif;
-  min-width: 600px;
-}
-
-#visitorTable th,
-#visitorTable td {
-  text-align: left;
-  padding: 13px;
-  border-bottom: 1px solid #ffffff20;
-}
-
-#visitorTable th {
-  color: #e9c98b;
-}
-
-#visitorTable td {
-  color: #ddd;
+    color: #c2bac9;
+    line-height: 1.7;
+    font-size: 14px;
 }
 
 footer {
-  text-align: center;
-  padding: 35px 15px;
-  border-top: 1px solid #ffffff17;
-  color: #aaa6b7;
-  font-size: 13px;
-  line-height: 1.8;
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #ffffff18;
+    color: #a9a1b2;
+    line-height: 1.8;
 }
 
-footer span {
-  color: #d8b477;
+/* ADMIN DASHBOARD */
+
+#adminPanel {
+    padding: 35px 7%;
+    background: #1c1a28;
+    border-top: 1px solid #b99b63;
 }
 
-@media(max-width:600px) {
-  header {
-    padding: 20px;
-  }
+#adminPanel h2 {
+    color: #e9c987;
+    margin-bottom: 12px;
+}
 
-  .hero {
-    padding: 85px 20px;
-  }
+#visitorStatus {
+    color: #c5bdcb;
+    margin: 12px 0;
+    line-height: 1.6;
+}
 
-  .section {
-    padding: 55px 20px;
-  }
+.visitor-table-wrap {
+    overflow-x: auto;
+}
 
-  .section-heading h2 {
-    font-size: 28px;
-  }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 450px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #ffffff20;
+    font-size: 14px;
+}
+
+th {
+    color: #e9c987;
+}
+
+td {
+    color: #ddd5e2;
+    overflow-wrap: anywhere;
+}
+
+@media(max-width: 600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 85px 20px;
+    }
+
+    .section {
+        padding: 50px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- GOOGLE LOGIN -->
-<section id="loginPage">
-  <div class="login-card">
-    <div class="symbol">✦</div>
+<!-- GOOGLE SIGN IN SCREEN -->
 
-    <h1>Our 2026</h1>
+<section id="loginScreen">
+    <div class="login-card">
+        <div class="symbol">✦</div>
 
-    <p>
-      A collection of moments, journeys,
-      laughter and memories from a year
-      worth remembering.
-    </p>
+        <h1>Our 2026 Memories</h1>
 
-    <div class="notice">
-      <strong>Before entering:</strong>
-      Google Sign-In is required. Your Google
-      display name, email address and visit time
-      will be recorded for the website owner.
+        <p>
+            A collection of moments, places, journeys and little
+            memories from a beautiful year.
+        </p>
+
+        <p>
+            Please sign in with Google to view this website.
+            Your Google name and email address will be recorded
+            in our visitor log.
+        </p>
+
+        <button class="signin-btn" id="signInButton">
+            Continue with Google
+        </button>
+
+        <div id="loginStatus"></div>
     </div>
-
-    <label class="consent">
-      <input type="checkbox" id="consentBox">
-      <span>
-        I understand that my Google account details
-        and visit time will be recorded when I sign in.
-      </span>
-    </label>
-
-    <button class="google-btn" id="googleButton" disabled>
-      🌐 Continue with Google
-    </button>
-
-    <div id="loginStatus"></div>
-  </div>
 </section>
+
 
 <!-- MAIN WEBSITE -->
-<div id="website">
+
+<div id="mainWebsite" class="hidden">
 
 <header>
-  <div class="logo">OUR 2026 ✦</div>
+    <div class="logo">✦ Our 2026 Memories</div>
 
-  <div class="header-actions">
-    <button class="small-btn" id="adminButton" style="display:none">
-      Visitor Dashboard
-    </button>
+    <div class="header-buttons">
+        <button id="adminButton" class="small-btn hidden">
+            Visitor Dashboard
+        </button>
 
-    <button class="small-btn" id="logoutButton">
-      Sign out
-    </button>
-  </div>
+        <button id="signOutButton" class="small-btn">
+            Sign Out
+        </button>
+    </div>
 </header>
 
+
 <section class="hero">
-  <div class="year">TWENTY TWENTY SIX</div>
+    <div class="eyebrow">A YEAR TO REMEMBER · 2026</div>
 
-  <h1>365 Days,<br>Countless Memories.</h1>
+    <h1>365 Days,<br>Countless Memories.</h1>
 
-  <p>
-    A little collection of the places we visited,
-    <br>
-    the moments we shared and the memories we made.
-  </p>
+    <p>
+        A little collection of the places we explored,
+        the moments we shared and the memories that made
+        2026 special.
+    </p>
 </section>
 
-<section class="section" id="memories">
 
-  <div class="section-heading">
-    <span>THE YEAR IN PICTURES</span>
-    <h2>Our 2026 Memories</h2>
-    <p>Every picture has a story behind it.</p>
-  </div>
+<section class="section">
 
-  <div class="gallery">
-
-    <div class="memory">
-      <img src="photos/memory1.jpg" alt="Our first proper day out">
-      <div class="memory-content">
-        <h3>Our First Proper Day Out</h3>
+    <div class="section-heading">
+        <h2>Our Memory Collection</h2>
         <p>
-          Our first proper day out together this year.
-          So much fun, so many laughs, and a day
-          worth remembering.
+            Every picture has a story. Here are some of our
+            favourite moments from 2026.
         </p>
-      </div>
     </div>
 
-    <div class="memory">
-      <img src="photos/memory2.jpg" alt="Mysore moments">
-      <div class="memory-content">
-        <h3>Our Mysore Moments</h3>
-        <p>
-          Our little photoshoot in Mysore.
-          A collection of pictures that will
-          always bring back good memories.
-        </p>
-      </div>
-    </div>
+    <div class="memory-grid">
 
-    <div class="memory">
-      <img src="photos/memory3.jpg" alt="Two cutie puties">
-      <div class="memory-content">
-        <h3>Two Cutie Puties</h3>
-        <p>
-          Just two people being themselves.
-          One of those simple moments that
-          became a favourite.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory1.jpg" alt="Our first proper day out">
+            <div class="memory-content">
+                <h3>Our First Proper Day Out</h3>
+                <p>
+                    Our first proper day out together this year.
+                    So much fun, so many laughs, and a day
+                    worth remembering.
+                </p>
+            </div>
+        </div>
 
-    <div class="memory">
-      <img src="photos/memory4.jpg" alt="Birthday memories">
-      <div class="memory-content">
-        <h3>Your Special Day</h3>
-        <p>
-          Celebrating a special birthday and
-          making another beautiful memory
-          together.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory2.jpg" alt="Mysore moments">
+            <div class="memory-content">
+                <h3>Our Mysore Moments</h3>
+                <p>
+                    Our little photoshoot in Mysore.
+                    A collection of pictures from a day
+                    we will always remember.
+                </p>
+            </div>
+        </div>
 
-    <div class="memory">
-      <img src="photos/memory5.jpg" alt="Favourite picture">
-      <div class="memory-content">
-        <h3>One Of My Favourites</h3>
-        <p>
-          One picture, countless little details
-          and a memory that deserves its own place.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory3.jpg" alt="Two cutie puties">
+            <div class="memory-content">
+                <h3>Two Cutie Puties</h3>
+                <p>
+                    Just two people being themselves.
+                    One of the cutest pictures from our year.
+                </p>
+            </div>
+        </div>
 
-    <div class="memory">
-      <img src="photos/memory6.jpg" alt="MM Hills journey">
-      <div class="memory-content">
-        <h3>Our MM Hills Journey</h3>
-        <p>
-          Our first long journey together to MM Hills.
-          One of those days we would happily
-          experience all over again.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory4.jpg" alt="Birthday celebration">
+            <div class="memory-content">
+                <h3>Your Special Day</h3>
+                <p>
+                    Celebrating your birthday and making
+                    the day a little more special.
+                </p>
+            </div>
+        </div>
 
-    <div class="memory">
-      <img src="photos/memory7.jpg" alt="ISKCON visit">
-      <div class="memory-content">
-        <h3>A Night At ISKCON</h3>
-        <p>
-          Our little night visit to ISKCON.
-          Another lovely memory from the year.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory5.jpg" alt="Favourite memory">
+            <div class="memory-content">
+                <h3>One Of My Favourites</h3>
+                <p>
+                    Some pictures just become favourites.
+                    This is definitely one of those.
+                </p>
+            </div>
+        </div>
 
-    <div class="memory">
-      <img src="photos/memory8.jpg" alt="Christmas together">
-      <div class="memory-content">
-        <h3>Christmas Together</h3>
-        <p>
-          Spending Christmas together and
-          making the celebration even more special.
-        </p>
-      </div>
-    </div>
+        <div class="memory-card">
+            <img src="photos/memory6.jpg" alt="MM Hills journey">
+            <div class="memory-content">
+                <h3>Our MM Hills Journey</h3>
+                <p>
+                    Our first long journey together to MM Hills.
+                    One of those days worth reliving.
+                </p>
+            </div>
+        </div>
 
-  </div>
+        <div class="memory-card">
+            <img src="photos/memory7.jpg" alt="ISKCON visit">
+            <div class="memory-content">
+                <h3>A Night At ISKCON</h3>
+                <p>
+                    Our little night visit to ISKCON.
+                    Another beautiful memory from 2026.
+                </p>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <img src="photos/memory8.jpg" alt="Christmas together">
+            <div class="memory-content">
+                <h3>Christmas Together</h3>
+                <p>
+                    Spending Christmas together made the
+                    celebration even more memorable.
+                </p>
+            </div>
+        </div>
+
+    </div>
 </section>
 
-<!-- ADMIN ONLY -->
-<section id="adminPanel">
-  <h2>Website Visitors</h2>
-  <p id="visitorCount" style="margin-bottom:20px;color:#aaa"></p>
 
-  <table id="visitorTable">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Visit time</th>
-      </tr>
-    </thead>
-    <tbody id="visitorRows"></tbody>
-  </table>
+<!-- PRIVATE ADMIN DASHBOARD -->
 
-  <p id="adminStatus" style="margin-top:15px;color:#e9c98b"></p>
+<section id="adminPanel" class="hidden">
+
+    <h2>Visitor Dashboard</h2>
+
+    <p>
+        Visitor records are visible only to the authorised
+        administrator account.
+    </p>
+
+    <div id="visitorStatus">Loading visitor records...</div>
+
+    <div class="visitor-table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Visitor ID</th>
+                </tr>
+            </thead>
+
+            <tbody id="visitorList"></tbody>
+        </table>
+    </div>
+
 </section>
+
 
 <footer>
-  A year full of moments worth keeping.
-  <br>
-  <span>2026 · Our Little Collection</span>
+    <p>Our 2026 Memories</p>
+    <p>A year filled with little moments worth keeping.</p>
 </footer>
 
 </div>
 
+
+<!-- FIREBASE -->
+
 <script type="module">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-  getAnalytics
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp,
+    getDocs
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  query,
-  orderBy,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDeHZMlHXM3t0usHJwUY3aTu5wUjOYVqm4",
-  authDomain: "our-2026-memories.firebaseapp.com",
-  projectId: "our-2026-memories",
-  storageBucket: "our-2026-memories.firebasestorage.app",
-  messagingSenderId: "1012644913687",
-  appId: "1:1012644913687:web:5135ee4d4fcd879e54f252",
-  measurementId: "G-8SGVD4QGKM"
+    apiKey: "AIzaSyDeHZMlHXM3t0usHJwUY3aTu5wUjOYVqm4",
+    authDomain: "our-2026-memories.firebaseapp.com",
+    projectId: "our-2026-memories",
+    storageBucket: "our-2026-memories.firebasestorage.app",
+    messagingSenderId: "1012644913687",
+    appId: "1:1012644913687:web:5135ee4d4fcd879e54f252",
+    measurementId: "G-8SGVD4QGKM"
 };
+
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-try {
-  getAnalytics(app);
-} catch (error) {
-  console.log("Analytics unavailable:", error);
-}
+const provider = new GoogleAuthProvider();
 
 const ADMIN_EMAIL = "mahanteshhb600@gmail.com";
 
-const loginPage = document.getElementById("loginPage");
-const website = document.getElementById("website");
-const googleButton = document.getElementById("googleButton");
-const consentBox = document.getElementById("consentBox");
+
+const loginScreen = document.getElementById("loginScreen");
+const mainWebsite = document.getElementById("mainWebsite");
 const loginStatus = document.getElementById("loginStatus");
+const signInButton = document.getElementById("signInButton");
+const signOutButton = document.getElementById("signOutButton");
+const adminButton = document.getElementById("adminButton");
+const adminPanel = document.getElementById("adminPanel");
 
-consentBox.addEventListener("change", () => {
-  googleButton.disabled = !consentBox.checked;
+
+/* GOOGLE SIGN IN */
+
+signInButton.addEventListener("click", async () => {
+
+    loginStatus.textContent = "Opening Google sign-in...";
+
+    try {
+        await signInWithPopup(auth, provider);
+    } catch (error) {
+        console.error(error);
+
+        loginStatus.textContent =
+            "Sign-in failed: " + error.message;
+    }
+
 });
 
-googleButton.addEventListener("click", async () => {
 
-  if (!consentBox.checked) return;
+/* SIGN OUT */
 
-  googleButton.disabled = true;
-  loginStatus.textContent = "Opening Google Sign-In...";
+signOutButton.addEventListener("click", async () => {
 
-  try {
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+        await signOut(auth);
+    } catch (error) {
+        alert("Could not sign out. Please try again.");
+        console.error(error);
+    }
 
-    await signInWithPopup(auth, provider);
-
-    localStorage.setItem("visitorConsent", "yes");
-
-  } catch (error) {
-    console.error(error);
-    loginStatus.textContent =
-      "Sign-in failed: " + error.message;
-
-    googleButton.disabled = false;
-  }
 });
 
-let recordedThisPage = false;
+
+/* RECORD VISITOR */
+
+async function recordVisitor(user) {
+
+    try {
+
+        await addDoc(collection(db, "visitors"), {
+            uid: user.uid,
+            name: user.displayName,
+            email: user.email,
+            timestamp: serverTimestamp()
+        });
+
+        console.log("Visitor record saved.");
+
+    } catch (error) {
+
+        console.error("Visitor recording failed:", error);
+
+        loginStatus.textContent =
+            "Signed in, but visitor recording failed. Please check Firebase rules.";
+
+    }
+
+}
+
+
+/* SHOW WEBSITE AFTER SIGN IN */
 
 onAuthStateChanged(auth, async (user) => {
 
-  if (!user) {
-    loginPage.style.display = "flex";
-    website.style.display = "none";
-    return;
-  }
+    if (user) {
 
-  if (localStorage.getItem("visitorConsent") !== "yes") {
-    await signOut(auth);
-    return;
-  }
+        loginScreen.classList.add("hidden");
+        mainWebsite.classList.remove("hidden");
 
-  loginPage.style.display = "none";
-  website.style.display = "block";
+        if (user.email === ADMIN_EMAIL) {
+            adminButton.classList.remove("hidden");
+        } else {
+            adminButton.classList.add("hidden");
+            adminPanel.classList.add("hidden");
+        }
 
-  const admin = user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    } else {
 
-  document.getElementById("adminButton").style.display =
-    admin ? "inline-block" : "none";
+        mainWebsite.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
 
-  if (!recordedThisPage) {
-    recordedThisPage = true;
+        adminButton.classList.add("hidden");
+        adminPanel.classList.add("hidden");
+
+        loginStatus.textContent = "";
+
+    }
+
+});
+
+
+/* RECORD A VISIT AFTER A SUCCESSFUL GOOGLE SIGN IN */
+
+signInButton.addEventListener("click", async () => {
 
     try {
-      await addDoc(collection(db, "visitors"), {
-        uid: user.uid,
-        name: user.displayName || "Unknown",
-        email: user.email,
-        timestamp: serverTimestamp()
-      });
+
+        const result = await signInWithPopup(auth, provider);
+
+        await recordVisitor(result.user);
+
     } catch (error) {
-      console.error("Could not save visitor:", error);
+        console.error("Visitor record error:", error);
     }
-  }
+
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await signOut(auth);
-  localStorage.removeItem("visitorConsent");
-});
 
-document.getElementById("adminButton").addEventListener("click", async () => {
+/* ADMIN VISITOR DASHBOARD */
 
-  const user = auth.currentUser;
+adminButton.addEventListener("click", async () => {
 
-  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-    alert("Admin access only.");
-    return;
-  }
+    const user = auth.currentUser;
 
-  const panel = document.getElementById("adminPanel");
-  panel.style.display = "block";
+    if (!user || user.email !== ADMIN_EMAIL) {
+        alert("You are not authorised to view visitor records.");
+        return;
+    }
 
-  document.getElementById("adminStatus").textContent =
-    "Loading visitor records...";
+    adminPanel.classList.toggle("hidden");
 
-  const rows = document.getElementById("visitorRows");
-  rows.innerHTML = "";
+    if (adminPanel.classList.contains("hidden")) {
+        return;
+    }
 
-  try {
-    const visitorQuery = query(
-      collection(db, "visitors"),
-      orderBy("timestamp", "desc")
-    );
+    const visitorStatus = document.getElementById("visitorStatus");
+    const visitorList = document.getElementById("visitorList");
 
-    const snapshot = await getDocs(visitorQuery);
+    visitorStatus.textContent = "Loading visitor records...";
+    visitorList.innerHTML = "";
 
-    document.getElementById("visitorCount").textContent =
-      "Total recorded visits: " + snapshot.size;
+    try {
 
-    snapshot.forEach((doc) => {
+        const snapshot = await getDocs(
+            collection(db, "visitors")
+        );
 
-      const visitor = doc.data();
+        if (snapshot.empty) {
+            visitorStatus.textContent = "No visitors recorded yet.";
+            return;
+        }
 
-      const row = document.createElement("tr");
+        const visitors = [];
 
-      const nameCell = document.createElement("td");
-      nameCell.textContent = visitor.name || "Unknown";
+        snapshot.forEach((documentSnapshot) => {
+            visitors.push(documentSnapshot.data());
+        });
 
-      const emailCell = document.createElement("td");
-      emailCell.textContent = visitor.email || "Unknown";
+        visitors.sort((a, b) => {
+            const timeA = a.timestamp?.toMillis?.() || 0;
+            const timeB = b.timestamp?.toMillis?.() || 0;
+            return timeB - timeA;
+        });
 
-      const timeCell = document.createElement("td");
+        visitors.forEach((visitor) => {
 
-      timeCell.textContent = visitor.timestamp
-        ? visitor.timestamp.toDate().toLocaleString()
-        : "Pending";
+            const row = document.createElement("tr");
 
-      row.append(nameCell, emailCell, timeCell);
-      rows.appendChild(row);
-    });
+            const nameCell = document.createElement("td");
+            nameCell.textContent = visitor.name || "Unknown";
 
-    document.getElementById("adminStatus").textContent =
-      "Visitor records loaded.";
+            const emailCell = document.createElement("td");
+            emailCell.textContent = visitor.email || "Unknown";
 
-  } catch (error) {
-    console.error(error);
+            const idCell = document.createElement("td");
+            idCell.textContent = visitor.uid || "Unknown";
 
-    document.getElementById("adminStatus").textContent =
-      "Could not load visitors: " + error.message;
-  }
+            row.appendChild(nameCell);
+            row.appendChild(emailCell);
+            row.appendChild(idCell);
 
-  panel.scrollIntoView({ behavior: "smooth" });
+            visitorList.appendChild(row);
+
+        });
+
+        visitorStatus.textContent =
+            "Total recorded sign-ins: " + visitors.length;
+
+    } catch (error) {
+
+        console.error(error);
+
+        visitorStatus.textContent =
+            "Unable to load records. Check your Firestore security rules.";
+
+    }
+
 });
 
 </script>
