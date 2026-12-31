@@ -2,749 +2,456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our 2026 Memories</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <title>Our 2026 Memories</title>
 
-body {
-    font-family: Georgia, serif;
-    background: #10101c;
-    color: #f5f0e8;
-    min-height: 100vh;
-}
+  <meta name="description" content="A collection of beautiful memories from 2026.">
 
-button {
-    cursor: pointer;
-    font-family: inherit;
-}
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9370731c4bac4250997cb3924fee3296"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 
-.hidden {
-    display: none !important;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-/* SIGN IN */
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #090b19;
+      color: #f7f0e8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-#loginScreen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    background:
-        radial-gradient(circle at top, #39305a, transparent 55%),
-        #10101c;
-}
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(105, 72, 160, 0.20), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(175, 132, 75, 0.12), transparent 35%);
+      pointer-events: none;
+      z-index: -1;
+    }
 
-.login-card {
-    width: 100%;
-    max-width: 430px;
-    text-align: center;
-    padding: 45px 30px;
-    border: 1px solid #756044;
-    border-radius: 20px;
-    background: rgba(25, 23, 39, 0.95);
-    box-shadow: 0 15px 50px #0008;
-}
-
-.login-card .symbol {
-    font-size: 48px;
-    margin-bottom: 20px;
-}
-
-.login-card h1 {
-    font-size: 30px;
-    color: #e9c987;
-    margin-bottom: 15px;
-}
-
-.login-card p {
-    color: #c6bdca;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
-
-.signin-btn {
-    width: 100%;
-    padding: 14px;
-    background: #f5eee3;
-    color: #222;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.signin-btn:hover {
-    background: #e9c987;
-}
-
-#loginStatus {
-    margin-top: 18px;
-    font-size: 14px;
-    color: #e9c987;
-    overflow-wrap: anywhere;
-}
-
-/* WEBSITE */
-
-header {
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ffffff18;
-    gap: 15px;
-}
-
-.logo {
-    color: #e9c987;
-    font-size: 19px;
-}
-
-.header-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.small-btn {
-    padding: 9px 14px;
-    background: transparent;
-    color: #eee;
-    border: 1px solid #8b7654;
-    border-radius: 7px;
-}
-
-.small-btn:hover {
-    background: #3b3048;
-}
-
-.hero {
-    text-align: center;
-    padding: 110px 20px 90px;
-    background:
-        radial-gradient(circle at center, #3d3158, transparent 65%);
-}
-
-.hero .eyebrow {
-    color: #d8b875;
-    letter-spacing: 4px;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
-    color: #f0d49c;
-    line-height: 1.15;
-    margin-bottom: 22px;
-}
-
-.hero p {
-    max-width: 600px;
-    margin: auto;
-    color: #d0c8d8;
-    line-height: 1.8;
-    font-size: 17px;
-}
-
-.section {
-    padding: 65px 7%;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-heading h2 {
-    font-size: 36px;
-    color: #e9c987;
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: #aaa2b3;
-    line-height: 1.7;
-}
-
-.memory-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.memory-card {
-    background: #201e2c;
-    border: 1px solid #ffffff12;
-    border-radius: 14px;
-    overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s;
-}
-
-.memory-card:hover {
-    transform: translateY(-6px);
-    border-color: #b99b63;
-}
-
-.memory-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    display: block;
-    background: #343044;
-}
-
-.memory-content {
-    padding: 22px;
-}
-
-.memory-content h3 {
-    color: #e9c987;
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.memory-content p {
-    color: #c2bac9;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 20px;
-    border-top: 1px solid #ffffff18;
-    color: #a9a1b2;
-    line-height: 1.8;
-}
-
-/* ADMIN DASHBOARD */
-
-#adminPanel {
-    padding: 35px 7%;
-    background: #1c1a28;
-    border-top: 1px solid #b99b63;
-}
-
-#adminPanel h2 {
-    color: #e9c987;
-    margin-bottom: 12px;
-}
-
-#visitorStatus {
-    color: #c5bdcb;
-    margin: 12px 0;
-    line-height: 1.6;
-}
-
-.visitor-table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    min-width: 450px;
-}
-
-th, td {
-    padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid #ffffff20;
-    font-size: 14px;
-}
-
-th {
-    color: #e9c987;
-}
-
-td {
-    color: #ddd5e2;
-    overflow-wrap: anywhere;
-}
-
-@media(max-width: 600px) {
     header {
-        align-items: flex-start;
-        flex-direction: column;
+      text-align: center;
+      padding: 85px 20px 55px;
     }
 
-    .hero {
-        padding: 85px 20px;
+    .eyebrow {
+      color: #d9b77b;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      margin-bottom: 25px;
     }
 
-    .section {
-        padding: 50px 20px;
+    h1 {
+      font-size: clamp(42px, 8vw, 78px);
+      font-weight: normal;
+      line-height: 1.15;
+      color: #f8e8c9;
+    }
+
+    .subtitle {
+      max-width: 550px;
+      margin: 22px auto 0;
+      color: #aaa7b9;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .year {
+      display: inline-block;
+      margin-top: 28px;
+      border: 1px solid rgba(217, 183, 123, 0.4);
+      padding: 9px 25px;
+      border-radius: 30px;
+      color: #d9b77b;
+      letter-spacing: 4px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .section-heading {
+      text-align: center;
+      padding: 30px 20px 35px;
     }
 
     .section-heading h2 {
-        font-size: 29px;
+      font-size: 32px;
+      font-weight: normal;
+      color: #f0dcb8;
     }
-}
-</style>
+
+    .section-heading p {
+      font-family: Arial, sans-serif;
+      color: #9693a7;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .gallery {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      padding-bottom: 80px;
+    }
+
+    .memory-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(217, 183, 123, 0.16);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(217, 183, 123, 0.55);
+    }
+
+    .image-container {
+      width: 100%;
+      height: 340px;
+      overflow: hidden;
+      background: #17172a;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      cursor: pointer;
+    }
+
+    .memory-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .memory-info {
+      padding: 23px 25px 27px;
+    }
+
+    .memory-number {
+      color: #c8a46b;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .memory-info h3 {
+      font-size: 23px;
+      font-weight: normal;
+      color: #f2dfbf;
+      margin-bottom: 9px;
+    }
+
+    .memory-info p {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #aaa7b9;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 75px 20px 90px;
+      background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(82, 57, 119, 0.16)
+      );
+    }
+
+    .closing .symbol {
+      color: #d9b77b;
+      font-size: 28px;
+      margin-bottom: 22px;
+    }
+
+    .closing h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      color: #f0dcb8;
+      font-weight: normal;
+    }
+
+    .closing p {
+      max-width: 500px;
+      margin: 20px auto 0;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #aaa7b9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: #777487;
+      letter-spacing: 1px;
+    }
+
+    /* Full-screen photo viewer */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      color: white;
+      font-size: 35px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding-top: 65px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        width: 88%;
+        gap: 25px;
+      }
+
+      .image-container {
+        height: 290px;
+      }
+
+      .memory-info {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- GOOGLE SIGN IN SCREEN -->
+  <div class="background-glow"></div>
 
-<section id="loginScreen">
-    <div class="login-card">
-        <div class="symbol">✦</div>
+  <header>
+    <div class="eyebrow">A little collection of moments</div>
 
-        <h1>Our 2026 Memories</h1>
+    <h1>Our Little<br>2026 Universe</h1>
 
-        <p>
-            A collection of moments, places, journeys and little
-            memories from a beautiful year.
-        </p>
-
-        <p>
-            Please sign in with Google to view this website.
-            Your Google name and email address will be recorded
-            in our visitor log.
-        </p>
-
-        <button class="signin-btn" id="signInButton">
-            Continue with Google
-        </button>
-
-        <div id="loginStatus"></div>
-    </div>
-</section>
-
-
-<!-- MAIN WEBSITE -->
-
-<div id="mainWebsite" class="hidden">
-
-<header>
-    <div class="logo">✦ Our 2026 Memories</div>
-
-    <div class="header-buttons">
-        <button id="adminButton" class="small-btn hidden">
-            Visitor Dashboard
-        </button>
-
-        <button id="signOutButton" class="small-btn">
-            Sign Out
-        </button>
-    </div>
-</header>
-
-
-<section class="hero">
-    <div class="eyebrow">A YEAR TO REMEMBER · 2026</div>
-
-    <h1>365 Days,<br>Countless Memories.</h1>
-
-    <p>
-        A little collection of the places we explored,
-        the moments we shared and the memories that made
-        2026 special.
+    <p class="subtitle">
+      Some years leave behind more than memories.
+      They leave behind moments, places, laughter
+      and little stories worth remembering.
     </p>
-</section>
 
+    <div class="year">TWO THOUSAND TWENTY SIX</div>
+  </header>
 
-<section class="section">
-
+  <section>
     <div class="section-heading">
-        <h2>Our Memory Collection</h2>
-        <p>
-            Every picture has a story. Here are some of our
-            favourite moments from 2026.
-        </p>
+      <h2>Chapters of 2026</h2>
+      <p>Eight little windows into a year full of memories.</p>
     </div>
 
-    <div class="memory-grid">
+    <div class="gallery">
 
-        <div class="memory-card">
-            <img src="photos/memory1.jpg" alt="Our first proper day out">
-            <div class="memory-content">
-                <h3>Our First Proper Day Out</h3>
-                <p>
-                    Our first proper day out together this year.
-                    So much fun, so many laughs, and a day
-                    worth remembering.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory1.jpg"
+               alt="Our first proper day out"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 01</div>
+          <h3>Our First Proper Day Out</h3>
+          <p>A day that became one of the special beginnings of this year.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory2.jpg" alt="Mysore moments">
-            <div class="memory-content">
-                <h3>Our Mysore Moments</h3>
-                <p>
-                    Our little photoshoot in Mysore.
-                    A collection of pictures from a day
-                    we will always remember.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory2.jpg"
+               alt="Our Mysore moments"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 02</div>
+          <h3>Our Mysore Moments</h3>
+          <p>A little adventure, beautiful places and memories to keep.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory3.jpg" alt="Two cutie puties">
-            <div class="memory-content">
-                <h3>Two Cutie Puties</h3>
-                <p>
-                    Just two people being themselves.
-                    One of the cutest pictures from our year.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory3.jpg"
+               alt="Two cutie puties"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 03</div>
+          <h3>Two Cutie Puties</h3>
+          <p>One of those pictures that always brings a smile.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory4.jpg" alt="Birthday celebration">
-            <div class="memory-content">
-                <h3>Your Special Day</h3>
-                <p>
-                    Celebrating your birthday and making
-                    the day a little more special.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory4.jpg"
+               alt="Your special day"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 04</div>
+          <h3>Your Special Day</h3>
+          <p>A day filled with celebrations and unforgettable moments.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory5.jpg" alt="Favourite memory">
-            <div class="memory-content">
-                <h3>One Of My Favourites</h3>
-                <p>
-                    Some pictures just become favourites.
-                    This is definitely one of those.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory5.jpg"
+               alt="One of my favourites"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 05</div>
+          <h3>One Of My Favourites</h3>
+          <p>Some photographs simply deserve a special place.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory6.jpg" alt="MM Hills journey">
-            <div class="memory-content">
-                <h3>Our MM Hills Journey</h3>
-                <p>
-                    Our first long journey together to MM Hills.
-                    One of those days worth reliving.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory6.jpg"
+               alt="Our MM Hills journey"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 06</div>
+          <h3>Our MM Hills Journey</h3>
+          <p>A journey, a destination and a collection of lovely memories.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory7.jpg" alt="ISKCON visit">
-            <div class="memory-content">
-                <h3>A Night At ISKCON</h3>
-                <p>
-                    Our little night visit to ISKCON.
-                    Another beautiful memory from 2026.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory7.jpg"
+               alt="A night at ISKCON"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 07</div>
+          <h3>A Night At ISKCON</h3>
+          <p>A peaceful evening that became part of our 2026 story.</p>
+        </div>
+      </article>
 
-        <div class="memory-card">
-            <img src="photos/memory8.jpg" alt="Christmas together">
-            <div class="memory-content">
-                <h3>Christmas Together</h3>
-                <p>
-                    Spending Christmas together made the
-                    celebration even more memorable.
-                </p>
-            </div>
+      <article class="memory-card">
+        <div class="image-container">
+          <img src="photos/memory8.jpg"
+               alt="Christmas together"
+               loading="lazy">
         </div>
+        <div class="memory-info">
+          <div class="memory-number">MEMORY 08</div>
+          <h3>Christmas Together</h3>
+          <p>A beautiful way to add another chapter to the year.</p>
+        </div>
+      </article>
 
     </div>
-</section>
+  </section>
 
-
-<!-- PRIVATE ADMIN DASHBOARD -->
-
-<section id="adminPanel" class="hidden">
-
-    <h2>Visitor Dashboard</h2>
-
+  <section class="closing">
+    <div class="symbol">✦</div>
+    <h2>And that's 2026...</h2>
     <p>
-        Visitor records are visible only to the authorised
-        administrator account.
+      A year of little adventures, unexpected moments,
+      countless photographs and stories that will always
+      be a part of this journey.
+
+      <br><br>
+      Here's to everything that made this year memorable,
+      and to all the new chapters waiting ahead.
     </p>
+  </section>
 
-    <div id="visitorStatus">Loading visitor records...</div>
+  <footer>
+    MADE WITH MEMORIES · 2026
+  </footer>
 
-    <div class="visitor-table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Visitor ID</th>
-                </tr>
-            </thead>
+  <!-- Photo viewer -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-lightbox" id="closeLightbox"
+            aria-label="Close photo">&times;</button>
+    <img id="lightboxImage" src="" alt="Expanded memory photo">
+  </div>
 
-            <tbody id="visitorList"></tbody>
-        </table>
-    </div>
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightbox = document.getElementById("closeLightbox");
 
-</section>
+    document.querySelectorAll(".image-container img").forEach(image => {
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightbox.classList.add("active");
+      });
+    });
 
-
-<footer>
-    <p>Our 2026 Memories</p>
-    <p>A year filled with little moments worth keeping.</p>
-</footer>
-
-</div>
-
-
-<!-- FIREBASE -->
-
-<script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    signOut,
-    onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-    getFirestore,
-    collection,
-    addDoc,
-    serverTimestamp,
-    getDocs
-} from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-
-const firebaseConfig = {
-    apiKey: "AIzaSyDeHZMlHXM3t0usHJwUY3aTu5wUjOYVqm4",
-    authDomain: "our-2026-memories.firebaseapp.com",
-    projectId: "our-2026-memories",
-    storageBucket: "our-2026-memories.firebasestorage.app",
-    messagingSenderId: "1012644913687",
-    appId: "1:1012644913687:web:5135ee4d4fcd879e54f252",
-    measurementId: "G-8SGVD4QGKM"
-};
-
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const provider = new GoogleAuthProvider();
-
-const ADMIN_EMAIL = "mahanteshhb600@gmail.com";
-
-
-const loginScreen = document.getElementById("loginScreen");
-const mainWebsite = document.getElementById("mainWebsite");
-const loginStatus = document.getElementById("loginStatus");
-const signInButton = document.getElementById("signInButton");
-const signOutButton = document.getElementById("signOutButton");
-const adminButton = document.getElementById("adminButton");
-const adminPanel = document.getElementById("adminPanel");
-
-
-/* GOOGLE SIGN IN */
-
-signInButton.addEventListener("click", async () => {
-
-    loginStatus.textContent = "Opening Google sign-in...";
-
-    try {
-        await signInWithPopup(auth, provider);
-    } catch (error) {
-        console.error(error);
-
-        loginStatus.textContent =
-            "Sign-in failed: " + error.message;
+    function closeViewer() {
+      lightbox.classList.remove("active");
+      lightboxImage.src = "";
     }
 
-});
-
-
-/* SIGN OUT */
-
-signOutButton.addEventListener("click", async () => {
-
-    try {
-        await signOut(auth);
-    } catch (error) {
-        alert("Could not sign out. Please try again.");
-        console.error(error);
-    }
-
-});
-
-
-/* RECORD VISITOR */
-
-async function recordVisitor(user) {
-
-    try {
-
-        await addDoc(collection(db, "visitors"), {
-            uid: user.uid,
-            name: user.displayName,
-            email: user.email,
-            timestamp: serverTimestamp()
-        });
-
-        console.log("Visitor record saved.");
-
-    } catch (error) {
-
-        console.error("Visitor recording failed:", error);
-
-        loginStatus.textContent =
-            "Signed in, but visitor recording failed. Please check Firebase rules.";
-
-    }
-
-}
-
-
-/* SHOW WEBSITE AFTER SIGN IN */
-
-onAuthStateChanged(auth, async (user) => {
-
-    if (user) {
-
-        loginScreen.classList.add("hidden");
-        mainWebsite.classList.remove("hidden");
-
-        if (user.email === ADMIN_EMAIL) {
-            adminButton.classList.remove("hidden");
-        } else {
-            adminButton.classList.add("hidden");
-            adminPanel.classList.add("hidden");
-        }
-
-    } else {
-
-        mainWebsite.classList.add("hidden");
-        loginScreen.classList.remove("hidden");
-
-        adminButton.classList.add("hidden");
-        adminPanel.classList.add("hidden");
-
-        loginStatus.textContent = "";
-
-    }
-
-});
-
-
-/* RECORD A VISIT AFTER A SUCCESSFUL GOOGLE SIGN IN */
-
-signInButton.addEventListener("click", async () => {
-
-    try {
-
-        const result = await signInWithPopup(auth, provider);
-
-        await recordVisitor(result.user);
-
-    } catch (error) {
-        console.error("Visitor record error:", error);
-    }
-
-});
-
-
-/* ADMIN VISITOR DASHBOARD */
-
-adminButton.addEventListener("click", async () => {
-
-    const user = auth.currentUser;
-
-    if (!user || user.email !== ADMIN_EMAIL) {
-        alert("You are not authorised to view visitor records.");
-        return;
-    }
-
-    adminPanel.classList.toggle("hidden");
-
-    if (adminPanel.classList.contains("hidden")) {
-        return;
-    }
-
-    const visitorStatus = document.getElementById("visitorStatus");
-    const visitorList = document.getElementById("visitorList");
-
-    visitorStatus.textContent = "Loading visitor records...";
-    visitorList.innerHTML = "";
-
-    try {
-
-        const snapshot = await getDocs(
-            collection(db, "visitors")
-        );
-
-        if (snapshot.empty) {
-            visitorStatus.textContent = "No visitors recorded yet.";
-            return;
-        }
-
-        const visitors = [];
-
-        snapshot.forEach((documentSnapshot) => {
-            visitors.push(documentSnapshot.data());
-        });
-
-        visitors.sort((a, b) => {
-            const timeA = a.timestamp?.toMillis?.() || 0;
-            const timeB = b.timestamp?.toMillis?.() || 0;
-            return timeB - timeA;
-        });
-
-        visitors.forEach((visitor) => {
-
-            const row = document.createElement("tr");
-
-            const nameCell = document.createElement("td");
-            nameCell.textContent = visitor.name || "Unknown";
-
-            const emailCell = document.createElement("td");
-            emailCell.textContent = visitor.email || "Unknown";
-
-            const idCell = document.createElement("td");
-            idCell.textContent = visitor.uid || "Unknown";
-
-            row.appendChild(nameCell);
-            row.appendChild(emailCell);
-            row.appendChild(idCell);
-
-            visitorList.appendChild(row);
-
-        });
-
-        visitorStatus.textContent =
-            "Total recorded sign-ins: " + visitors.length;
-
-    } catch (error) {
-
-        console.error(error);
-
-        visitorStatus.textContent =
-            "Unable to load records. Check your Firestore security rules.";
-
-    }
-
-});
-
-</script>
+    closeLightbox.addEventListener("click", closeViewer);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        closeViewer();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeViewer();
+      }
+    });
+  </script>
 
 </body>
 </html>
