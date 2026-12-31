@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Our 2026 Memories</title>
-
   <meta name="description" content="A collection of beautiful memories from 2026.">
 
   <!-- Cloudflare Web Analytics -->
@@ -102,7 +101,8 @@
       width: min(1100px, 90%);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
       gap: 32px;
       padding-bottom: 80px;
     }
@@ -113,6 +113,7 @@
       border-radius: 18px;
       overflow: hidden;
       transition: transform 0.3s ease, border-color 0.3s ease;
+      height: fit-content;
     }
 
     .memory-card:hover {
@@ -120,24 +121,29 @@
       border-color: rgba(217, 183, 123, 0.55);
     }
 
+    /* Photo frame automatically follows the image dimensions */
     .image-container {
       width: 100%;
-      height: 340px;
+      height: auto;
       overflow: hidden;
       background: #17172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .image-container img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
       display: block;
       transition: transform 0.5s ease;
       cursor: pointer;
     }
 
-    .memory-card:hover img {
-      transform: scale(1.04);
+    .memory-card:hover .image-container img {
+      transform: scale(1.02);
     }
 
     .memory-info {
@@ -226,6 +232,8 @@
     .lightbox img {
       max-width: 95%;
       max-height: 90vh;
+      width: auto;
+      height: auto;
       object-fit: contain;
       border-radius: 8px;
     }
@@ -250,10 +258,6 @@
         grid-template-columns: 1fr;
         width: 88%;
         gap: 25px;
-      }
-
-      .image-container {
-        height: 290px;
       }
 
       .memory-info {
@@ -291,9 +295,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory1.jpg"
-               alt="Our first proper day out"
-               loading="lazy">
+          <img src="photos/memory1.jpg" alt="Our first proper day out" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 01</div>
@@ -304,9 +306,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory2.jpg"
-               alt="Our Mysore moments"
-               loading="lazy">
+          <img src="photos/memory2.jpg" alt="Our Mysore moments" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 02</div>
@@ -317,9 +317,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory3.jpg"
-               alt="Two cutie puties"
-               loading="lazy">
+          <img src="photos/memory3.jpg" alt="Two cutie puties" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 03</div>
@@ -330,9 +328,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory4.jpg"
-               alt="Your special day"
-               loading="lazy">
+          <img src="photos/memory4.jpg" alt="Your special day" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 04</div>
@@ -343,9 +339,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory5.jpg"
-               alt="One of my favourites"
-               loading="lazy">
+          <img src="photos/memory5.jpg" alt="One of my favourites" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 05</div>
@@ -356,9 +350,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory6.jpg"
-               alt="Our MM Hills journey"
-               loading="lazy">
+          <img src="photos/memory6.jpg" alt="Our MM Hills journey" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 06</div>
@@ -369,9 +361,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory7.jpg"
-               alt="A night at ISKCON"
-               loading="lazy">
+          <img src="photos/memory7.jpg" alt="A night at ISKCON" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 07</div>
@@ -382,9 +372,7 @@
 
       <article class="memory-card">
         <div class="image-container">
-          <img src="photos/memory8.jpg"
-               alt="Christmas together"
-               loading="lazy">
+          <img src="photos/memory8.jpg" alt="Christmas together" loading="lazy">
         </div>
         <div class="memory-info">
           <div class="memory-number">MEMORY 08</div>
@@ -405,6 +393,7 @@
       be a part of this journey.
 
       <br><br>
+
       Here's to everything that made this year memorable,
       and to all the new chapters waiting ahead.
     </p>
