@@ -2,445 +2,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 2026 Memories</title>
+<meta name="description" content="A collection of beautiful memories from 2026.">
 
-  <title>Our 2026 Memories</title>
-  <meta name="description" content="A collection of beautiful memories from 2026.">
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9370731c4bac4250997cb3924fee3296"}'></script>
+<!-- End Cloudflare Web Analytics -->
 
-  <!-- Cloudflare Web Analytics -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9370731c4bac4250997cb3924fee3296"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #090b19;
+  color: #f7f0e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    body {
-      font-family: Georgia, 'Times New Roman', serif;
-      background: #090b19;
-      color: #f7f0e8;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+.background-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(105,72,160,.20), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(175,132,75,.12), transparent 35%);
+  pointer-events: none;
+  z-index: -1;
+}
 
-    .background-glow {
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(105, 72, 160, 0.20), transparent 35%),
-        radial-gradient(circle at 85% 75%, rgba(175, 132, 75, 0.12), transparent 35%);
-      pointer-events: none;
-      z-index: -1;
-    }
+header {
+  text-align: center;
+  padding: 85px 20px 55px;
+}
 
-    header {
-      text-align: center;
-      padding: 85px 20px 55px;
-    }
+.eyebrow {
+  color: #d9b77b;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
 
-    .eyebrow {
-      color: #d9b77b;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      margin-bottom: 25px;
-    }
+h1 {
+  font-size: clamp(42px, 8vw, 78px);
+  font-weight: normal;
+  line-height: 1.15;
+  color: #f8e8c9;
+}
 
-    h1 {
-      font-size: clamp(42px, 8vw, 78px);
-      font-weight: normal;
-      line-height: 1.15;
-      color: #f8e8c9;
-    }
+.subtitle {
+  max-width: 550px;
+  margin: 22px auto 0;
+  color: #aaa7b9;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  font-size: 14px;
+}
 
-    .subtitle {
-      max-width: 550px;
-      margin: 22px auto 0;
-      color: #aaa7b9;
-      font-family: Arial, sans-serif;
-      line-height: 1.8;
-      font-size: 14px;
-    }
+.year {
+  display: inline-block;
+  margin-top: 28px;
+  border: 1px solid rgba(217,183,123,.4);
+  padding: 9px 25px;
+  border-radius: 30px;
+  color: #d9b77b;
+  letter-spacing: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
 
-    .year {
-      display: inline-block;
-      margin-top: 28px;
-      border: 1px solid rgba(217, 183, 123, 0.4);
-      padding: 9px 25px;
-      border-radius: 30px;
-      color: #d9b77b;
-      letter-spacing: 4px;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-    }
+.section-heading {
+  text-align: center;
+  padding: 30px 20px 35px;
+}
 
-    .section-heading {
-      text-align: center;
-      padding: 30px 20px 35px;
-    }
+.section-heading h2 {
+  font-size: 32px;
+  font-weight: normal;
+  color: #f0dcb8;
+}
 
-    .section-heading h2 {
-      font-size: 32px;
-      font-weight: normal;
-      color: #f0dcb8;
-    }
+.section-heading p {
+  font-family: Arial, sans-serif;
+  color: #9693a7;
+  font-size: 13px;
+  margin-top: 12px;
+}
 
-    .section-heading p {
-      font-family: Arial, sans-serif;
-      color: #9693a7;
-      font-size: 13px;
-      margin-top: 12px;
-    }
+/* Masonry-style gallery */
+.gallery {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  columns: 2;
+  column-gap: 32px;
+  padding-bottom: 80px;
+}
 
-    .gallery {
-      width: min(1100px, 90%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 32px;
-      padding-bottom: 80px;
-    }
+.memory-card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 32px;
+  break-inside: avoid;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(217,183,123,.16);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease;
+}
 
-    .memory-card {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(217, 183, 123, 0.16);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-      height: fit-content;
-    }
+.memory-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(217,183,123,.55);
+}
 
-    .memory-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(217, 183, 123, 0.55);
-    }
+/* Each photo keeps its own natural height */
+.image-container {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: #17172a;
+  line-height: 0;
+}
 
-    /* Photo frame automatically follows the image dimensions */
-    .image-container {
-      width: 100%;
-      height: auto;
-      overflow: hidden;
-      background: #17172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+.image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform .4s ease;
+}
 
-    .image-container img {
-      width: 100%;
-      height: auto;
-      max-height: none;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.5s ease;
-      cursor: pointer;
-    }
+.memory-card:hover .image-container img {
+  transform: scale(1.02);
+}
 
-    .memory-card:hover .image-container img {
-      transform: scale(1.02);
-    }
+.memory-info {
+  padding: 23px 25px 27px;
+}
 
-    .memory-info {
-      padding: 23px 25px 27px;
-    }
+.memory-number {
+  color: #c8a46b;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
 
-    .memory-number {
-      color: #c8a46b;
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
+.memory-info h3 {
+  font-size: 23px;
+  font-weight: normal;
+  color: #f2dfbf;
+  margin-bottom: 9px;
+}
 
-    .memory-info h3 {
-      font-size: 23px;
-      font-weight: normal;
-      color: #f2dfbf;
-      margin-bottom: 9px;
-    }
+.memory-info p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #aaa7b9;
+}
 
-    .memory-info p {
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      line-height: 1.7;
-      color: #aaa7b9;
-    }
+.closing {
+  text-align: center;
+  padding: 75px 20px 90px;
+  background: linear-gradient(180deg, transparent, rgba(82,57,119,.16));
+}
 
-    .closing {
-      text-align: center;
-      padding: 75px 20px 90px;
-      background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(82, 57, 119, 0.16)
-      );
-    }
+.closing .symbol {
+  color: #d9b77b;
+  font-size: 28px;
+  margin-bottom: 22px;
+}
 
-    .closing .symbol {
-      color: #d9b77b;
-      font-size: 28px;
-      margin-bottom: 22px;
-    }
+.closing h2 {
+  font-size: clamp(30px,5vw,48px);
+  color: #f0dcb8;
+  font-weight: normal;
+}
 
-    .closing h2 {
-      font-size: clamp(30px, 5vw, 48px);
-      color: #f0dcb8;
-      font-weight: normal;
-    }
+.closing p {
+  max-width: 500px;
+  margin: 20px auto 0;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #aaa7b9;
+}
 
-    .closing p {
-      max-width: 500px;
-      margin: 20px auto 0;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      line-height: 1.9;
-      color: #aaa7b9;
-    }
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #777487;
+  letter-spacing: 1px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      color: #777487;
-      letter-spacing: 1px;
-    }
+/* Photo viewer */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.94);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
 
-    /* Full-screen photo viewer */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(0,0,0,0.94);
-      align-items: center;
-      justify-content: center;
-      padding: 25px;
-    }
+.lightbox.active {
+  display: flex;
+}
 
-    .lightbox.active {
-      display: flex;
-    }
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
 
-    .lightbox img {
-      max-width: 95%;
-      max-height: 90vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-    }
+.close-lightbox {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
 
-    .close-lightbox {
-      position: absolute;
-      top: 20px;
-      right: 25px;
-      color: white;
-      font-size: 35px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
+@media (max-width: 700px) {
+  header {
+    padding-top: 65px;
+  }
 
-    @media (max-width: 700px) {
-      header {
-        padding-top: 65px;
-      }
+  .gallery {
+    columns: 1;
+    width: 88%;
+  }
 
-      .gallery {
-        grid-template-columns: 1fr;
-        width: 88%;
-        gap: 25px;
-      }
+  .memory-card {
+    margin-bottom: 25px;
+  }
 
-      .memory-info {
-        padding: 20px;
-      }
-    }
-  </style>
+  .memory-info {
+    padding: 20px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="background-glow"></div>
+<div class="background-glow"></div>
 
-  <header>
-    <div class="eyebrow">A little collection of moments</div>
+<header>
+  <div class="eyebrow">A little collection of moments</div>
+  <h1>Our Little<br>2026 Universe</h1>
+  <p class="subtitle">
+    Some years leave behind more than memories.
+    They leave behind moments, places, laughter
+    and little stories worth remembering.
+  </p>
+  <div class="year">TWO THOUSAND TWENTY SIX</div>
+</header>
 
-    <h1>Our Little<br>2026 Universe</h1>
-
-    <p class="subtitle">
-      Some years leave behind more than memories.
-      They leave behind moments, places, laughter
-      and little stories worth remembering.
-    </p>
-
-    <div class="year">TWO THOUSAND TWENTY SIX</div>
-  </header>
-
-  <section>
-    <div class="section-heading">
-      <h2>Chapters of 2026</h2>
-      <p>Eight little windows into a year full of memories.</p>
-    </div>
-
-    <div class="gallery">
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory1.jpg" alt="Our first proper day out" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 01</div>
-          <h3>Our First Proper Day Out</h3>
-          <p>A day that became one of the special beginnings of this year.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory2.jpg" alt="Our Mysore moments" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 02</div>
-          <h3>Our Mysore Moments</h3>
-          <p>A little adventure, beautiful places and memories to keep.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory3.jpg" alt="Two cutie puties" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 03</div>
-          <h3>Two Cutie Puties</h3>
-          <p>One of those pictures that always brings a smile.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory4.jpg" alt="Your special day" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 04</div>
-          <h3>Your Special Day</h3>
-          <p>A day filled with celebrations and unforgettable moments.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory5.jpg" alt="One of my favourites" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 05</div>
-          <h3>One Of My Favourites</h3>
-          <p>Some photographs simply deserve a special place.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory6.jpg" alt="Our MM Hills journey" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 06</div>
-          <h3>Our MM Hills Journey</h3>
-          <p>A journey, a destination and a collection of lovely memories.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory7.jpg" alt="A night at ISKCON" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 07</div>
-          <h3>A Night At ISKCON</h3>
-          <p>A peaceful evening that became part of our 2026 story.</p>
-        </div>
-      </article>
-
-      <article class="memory-card">
-        <div class="image-container">
-          <img src="photos/memory8.jpg" alt="Christmas together" loading="lazy">
-        </div>
-        <div class="memory-info">
-          <div class="memory-number">MEMORY 08</div>
-          <h3>Christmas Together</h3>
-          <p>A beautiful way to add another chapter to the year.</p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="closing">
-    <div class="symbol">✦</div>
-    <h2>And that's 2026...</h2>
-    <p>
-      A year of little adventures, unexpected moments,
-      countless photographs and stories that will always
-      be a part of this journey.
-
-      <br><br>
-
-      Here's to everything that made this year memorable,
-      and to all the new chapters waiting ahead.
-    </p>
-  </section>
-
-  <footer>
-    MADE WITH MEMORIES · 2026
-  </footer>
-
-  <!-- Photo viewer -->
-  <div class="lightbox" id="lightbox">
-    <button class="close-lightbox" id="closeLightbox"
-            aria-label="Close photo">&times;</button>
-    <img id="lightboxImage" src="" alt="Expanded memory photo">
+<section>
+  <div class="section-heading">
+    <h2>Chapters of 2026</h2>
+    <p>Eight little windows into a year full of memories.</p>
   </div>
 
-  <script>
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const closeLightbox = document.getElementById("closeLightbox");
+  <div class="gallery">
 
-    document.querySelectorAll(".image-container img").forEach(image => {
-      image.addEventListener("click", () => {
-        lightboxImage.src = image.src;
-        lightbox.classList.add("active");
-      });
-    });
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory1.jpg" alt="Our first proper day out" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 01</div>
+        <h3>Our First Proper Day Out</h3>
+        <p>A day that became one of the special beginnings of this year.</p>
+      </div>
+    </article>
 
-    function closeViewer() {
-      lightbox.classList.remove("active");
-      lightboxImage.src = "";
-    }
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory2.jpg" alt="Our Mysore moments" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 02</div>
+        <h3>Our Mysore Moments</h3>
+        <p>A little adventure, beautiful places and memories to keep.</p>
+      </div>
+    </article>
 
-    closeLightbox.addEventListener("click", closeViewer);
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory3.jpg" alt="Two cutie puties" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 03</div>
+        <h3>Two Cutie Puties</h3>
+        <p>One of those pictures that always brings a smile.</p>
+      </div>
+    </article>
 
-    lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) {
-        closeViewer();
-      }
-    });
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory4.jpg" alt="Your special day" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 04</div>
+        <h3>Your Special Day</h3>
+        <p>A day filled with celebrations and unforgettable moments.</p>
+      </div>
+    </article>
 
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        closeViewer();
-      }
-    });
-  </script>
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory5.jpg" alt="One of my favourites" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 05</div>
+        <h3>One Of My Favourites</h3>
+        <p>Some photographs simply deserve a special place.</p>
+      </div>
+    </article>
+
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory6.jpg" alt="Our MM Hills journey" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 06</div>
+        <h3>Our MM Hills Journey</h3>
+        <p>A journey, a destination and a collection of lovely memories.</p>
+      </div>
+    </article>
+
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory7.jpg" alt="A night at ISKCON" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 07</div>
+        <h3>A Night At ISKCON</h3>
+        <p>A peaceful evening that became part of our 2026 story.</p>
+      </div>
+    </article>
+
+    <article class="memory-card">
+      <div class="image-container">
+        <img src="photos/memory8.jpg" alt="Christmas together" loading="lazy">
+      </div>
+      <div class="memory-info">
+        <div class="memory-number">MEMORY 08</div>
+        <h3>Christmas Together</h3>
+        <p>A beautiful way to add another chapter to the year.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="closing">
+  <div class="symbol">✦</div>
+  <h2>And that's 2026...</h2>
+  <p>
+    A year of little adventures, unexpected moments,
+    countless photographs and stories that will always
+    be a part of this journey.
+    <br><br>
+    Here's to everything that made this year memorable,
+    and to all the new chapters waiting ahead.
+  </p>
+</section>
+
+<footer>
+  MADE WITH MEMORIES · 2026
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox" aria-label="Close photo">&times;</button>
+  <img id="lightboxImage" src="" alt="Expanded memory photo">
+</div>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeLightbox = document.getElementById("closeLightbox");
+
+document.querySelectorAll(".image-container img").forEach(image => {
+  image.addEventListener("click", () => {
+    lightboxImage.src = image.src;
+    lightbox.classList.add("active");
+  });
+});
+
+function closeViewer() {
+  lightbox.classList.remove("active");
+  lightboxImage.src = "";
+}
+
+closeLightbox.addEventListener("click", closeViewer);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeViewer();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeViewer();
+});
+</script>
 
 </body>
 </html>
